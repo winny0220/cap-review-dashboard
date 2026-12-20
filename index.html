@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAF6EE" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="複習儀表板" />
+    <title>國三生複習儀表板</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/layout.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead">
+        <div class="masthead-kicker-row">
+          <p class="masthead-kicker">國三五科學習誌 · 居家複習專用</p>
+          <div class="masthead-dots" aria-hidden="true">
+            <span class="subject-dot" style="background: var(--subject-chinese)"></span>
+            <span class="subject-dot" style="background: var(--subject-english)"></span>
+            <span class="subject-dot" style="background: var(--subject-math)"></span>
+            <span class="subject-dot" style="background: var(--subject-science)"></span>
+            <span class="subject-dot" style="background: var(--subject-social)"></span>
+          </div>
+        </div>
+        <div class="masthead-main">
+          <div>
+            <h1 class="masthead-title">提問與錯題本</h1>
+            <p class="masthead-subtitle">把國文、英文、數學、自然、社會的疑問與錯題，安靜整理在同一本筆記裡。</p>
+          </div>
+        </div>
+      </header>
+
+      <div
+        class="storage-warning-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+        data-testid="storage-warning-banner"
+      ></div>
+
+      <div
+        class="backup-reminder-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+        data-testid="backup-reminder-banner"
+      >
+        <p class="backup-reminder-text" data-testid="backup-reminder-text"></p>
+        <div class="backup-reminder-actions">
+          <button
+            type="button"
+            class="btn-primary backup-reminder-btn"
+            data-testid="backup-reminder-export-btn"
+          >
+            立即匯出備份
+          </button>
+          <button
+            type="button"
+            class="btn-secondary backup-reminder-btn"
+            data-testid="backup-reminder-dismiss-btn"
+          >
+            先關閉
+          </button>
+        </div>
+      </div>
+
+      <main class="editorial-layout">
+        <section class="sidebar-panel add-panel" aria-label="新增紀錄與說明">
+          <h2 class="sidebar-lead">記下一道卡住的題目</h2>
+          <button
+            type="button"
+            class="btn-primary btn-add-full"
+            data-testid="open-add-form-btn"
+          >
+            ＋ 新增一筆
+          </button>
+          <p class="sidebar-note">
+            涵蓋國文、英文、數學、自然、社會五科，所有資料只保存在這台裝置的瀏覽器本機。
+          </p>
+        </section>
+
+        <section class="sidebar-panel ask-panel" aria-label="五科去提問與學習工具" data-testid="ask-panel">
+          <button
+            type="button"
+            class="ask-panel-toggle"
+            aria-expanded="false"
+            aria-controls="ask-panel-body"
+            data-testid="ask-panel-toggle-btn"
+          >
+            <span class="ask-panel-heading-group">
+              <span class="ask-panel-title">去提問 · NotebookLM</span>
+              <span class="ask-panel-subtitle">五科筆記本與辭典入口</span>
+            </span>
+            <span
+              class="ask-panel-toggle-indicator"
+              data-testid="ask-panel-toggle-indicator"
+              aria-hidden="true"
+            >
+              展開
+            </span>
+          </button>
+
+          <div class="ask-panel-body" id="ask-panel-body" hidden data-testid="ask-panel-body">
+            <div class="ask-subject-list" data-testid="ask-panel-list"></div>
+          </div>
+        </section>
+
+        <section class="feed-column" aria-label="紀錄列表">
+          <div class="feed-header">
+            <h2 class="feed-heading">我的紀錄</h2>
+            <p class="entry-count-badge" data-testid="entry-count">共 0 筆</p>
+          </div>
+
+          <section class="filter-bar" aria-label="篩選紀錄" data-testid="filter-bar">
+            <div class="filter-bar-head">
+              <button
+                type="button"
+                class="filter-bar-toggle"
+                aria-expanded="false"
+                aria-controls="filter-bar-body"
+                data-testid="filter-bar-toggle-btn"
+              >
+                <span class="filter-bar-title">篩選</span>
+                <span
+                  class="filter-bar-toggle-indicator"
+                  data-testid="filter-bar-toggle-indicator"
+                  aria-hidden="true"
+                >
+                  展開
+                </span>
+              </button>
+              <button
+                type="button"
+                class="btn-ghost filter-reset-btn"
+                hidden
+                data-testid="filter-reset-btn"
+              >
+                重設篩選
+              </button>
+            </div>
+
+            <div class="filter-bar-body" id="filter-bar-body" hidden data-testid="filter-bar-body">
+              <div class="filter-row">
+                <span class="filter-row-label" id="filter-label-subject">科目</span>
+                <div
+                  class="filter-pills"
+                  role="radiogroup"
+                  aria-labelledby="filter-label-subject"
+                  id="filter-subject-group"
+                ></div>
+              </div>
+
+              <div class="filter-row">
+                <span class="filter-row-label" id="filter-label-type">類型</span>
+                <div
+                  class="filter-pills"
+                  role="radiogroup"
+                  aria-labelledby="filter-label-type"
+                  id="filter-type-group"
+                ></div>
+              </div>
+
+              <div class="filter-row">
+                <span class="filter-row-label" id="filter-label-source">來源</span>
+                <div
+                  class="filter-pills"
+                  role="radiogroup"
+                  aria-labelledby="filter-label-source"
+                  id="filter-source-group"
+                ></div>
+              </div>
+
+              <div class="filter-row">
+                <span class="filter-row-label" id="filter-label-status">狀態</span>
+                <div
+                  class="filter-pills"
+                  role="radiogroup"
+                  aria-labelledby="filter-label-status"
+                  id="filter-status-group"
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          <div
+            class="filtered-save-notice"
+            role="status"
+            aria-live="polite"
+            hidden
+            data-testid="filtered-save-notice"
+          >
+            <p class="filtered-save-notice-text" data-testid="filtered-save-notice-text"></p>
+            <button
+              type="button"
+              class="btn-secondary filtered-save-show-all-btn"
+              data-testid="filtered-save-show-all-btn"
+            >
+              顯示全部
+            </button>
+          </div>
+
+          <div
+            class="own-words-nudge"
+            role="status"
+            aria-live="polite"
+            hidden
+            data-testid="own-words-nudge"
+          >
+            <p class="own-words-nudge-text">
+              要不要用自己的話講一次？講得出來才是真的懂。
+            </p>
+            <div class="own-words-nudge-actions">
+              <button
+                type="button"
+                class="btn-primary nudge-btn"
+                data-testid="nudge-write-now-btn"
+              >
+                現在寫
+              </button>
+              <button
+                type="button"
+                class="btn-secondary nudge-btn"
+                data-testid="nudge-skip-btn"
+              >
+                先不用
+              </button>
+            </div>
+          </div>
+
+          <div class="empty-state" data-testid="empty-state">
+            <p class="empty-state-title">目前還沒有任何紀錄</p>
+            <p class="empty-state-desc">
+              點一下「＋ 新增一筆」，先寫下今天上課、練習本或考卷裡遇到的第一個疑問或錯題吧。
+            </p>
+          </div>
+
+          <div class="empty-state filter-empty-state" hidden data-testid="filter-empty-state">
+            <p class="empty-state-title">沒有符合目前篩選條件的紀錄</p>
+            <p class="empty-state-desc">
+              可以切換上方篩選條件，或點「重設篩選」看回全部紀錄。
+            </p>
+          </div>
+
+          <div class="entry-list" data-testid="entry-list" aria-live="polite"></div>
+        </section>
+
+        <section class="sidebar-panel backup-panel" aria-label="本機備份與還原" data-testid="backup-panel">
+          <h2 class="backup-panel-title">備份與還原</h2>
+          <p class="backup-panel-desc">
+            將全部紀錄與照片存成單一檔案保存在這台裝置，資料不上傳雲端。
+          </p>
+          <div class="backup-panel-actions">
+            <button
+              type="button"
+              class="btn-secondary backup-action-btn"
+              data-testid="backup-export-btn"
+            >
+              匯出備份
+            </button>
+            <input
+              type="file"
+              accept=".json,application/json"
+              class="visually-hidden"
+              data-testid="backup-import-input"
+            />
+            <button
+              type="button"
+              class="btn-secondary backup-action-btn"
+              data-testid="backup-import-btn"
+            >
+              還原備份
+            </button>
+          </div>
+          <p class="backup-last-time" data-testid="backup-last-time">尚未匯出過備份</p>
+          <p
+            class="backup-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+            data-testid="backup-feedback"
+          ></p>
+        </section>
+      </main>
+    </div>
+
+    <!-- 新增／編輯紀錄彈窗 -->
+    <div
+      class="modal-backdrop"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="entry-form-title"
+      data-testid="entry-form-dialog"
+    >
+      <div class="modal-sheet">
+        <div class="modal-header">
+          <h2 id="entry-form-title" class="modal-title" data-testid="entry-form-title">新增紀錄</h2>
+        </div>
+
+        <form class="form-stack" id="entry-form" novalidate>
+          <div class="field-group">
+            <span class="field-label" id="label-type">類型</span>
+            <div class="choice-group" role="radiogroup" aria-labelledby="label-type" id="form-type-group"></div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="label-subject">科目</span>
+            <div class="choice-group" role="radiogroup" aria-labelledby="label-subject" id="form-subject-group"></div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label" id="label-source">來源</span>
+            <div class="choice-group" role="radiogroup" aria-labelledby="label-source" id="form-source-group"></div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="form-content-input">內容</label>
+            <textarea
+              id="form-content-input"
+              class="content-textarea"
+              placeholder="寫下題目重點、卡住的地方，或是想問老師／NotebookLM 的問題..."
+              data-testid="form-content-input"
+            ></textarea>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">照片（選填，每筆最多 1 張，會自動壓縮）</span>
+            <div class="photo-controls">
+              <input
+                type="file"
+                accept="image/*"
+                capture="environment"
+                class="visually-hidden"
+                data-testid="photo-camera-input"
+              />
+              <button
+                type="button"
+                class="btn-secondary photo-action-btn"
+                data-testid="photo-camera-btn"
+              >
+                拍照
+              </button>
+
+              <input
+                type="file"
+                accept="image/*"
+                class="visually-hidden"
+                data-testid="photo-gallery-input"
+              />
+              <button
+                type="button"
+                class="btn-secondary photo-action-btn"
+                data-testid="photo-gallery-btn"
+              >
+                從相簿選照片
+              </button>
+            </div>
+
+            <div
+              class="photo-paste-zone"
+              contenteditable="true"
+              role="textbox"
+              aria-label="貼上圖片區域"
+              data-placeholder="點這裡或長按「貼上」圖片（iPad 長按貼上／電腦 Ctrl+V）"
+              data-testid="photo-paste-zone"
+            ></div>
+
+            <p class="photo-status-hint" hidden data-testid="form-photo-status"></p>
+
+            <div class="form-photo-preview-wrap" hidden data-testid="form-photo-preview-wrap">
+              <img
+                class="form-photo-preview"
+                alt="題目照片預覽"
+                data-testid="form-photo-preview"
+              />
+              <div class="form-photo-preview-footer">
+                <p class="form-photo-meta" data-testid="form-photo-meta"></p>
+                <button
+                  type="button"
+                  class="btn-ghost btn-danger-outline"
+                  data-testid="form-photo-remove-btn"
+                >
+                  移除照片
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="form-error" role="alert" hidden data-testid="form-error"></p>
+
+          <div class="modal-footer">
+            <button type="button" class="btn-secondary" data-testid="form-cancel-btn">取消</button>
+            <button type="submit" class="btn-primary" data-testid="form-submit-btn">儲存這筆紀錄</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- 刪除二次確認彈窗 -->
+    <div
+      class="modal-backdrop"
+      hidden
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="confirm-dialog-title"
+      data-testid="confirm-dialog"
+    >
+      <div class="modal-sheet modal-sheet-compact">
+        <div class="modal-header">
+          <h2 id="confirm-dialog-title" class="modal-title">確定要刪除這筆紀錄嗎？</h2>
+        </div>
+        <p class="confirm-message" data-testid="confirm-message">
+          刪除後無法復原這筆紀錄，請確認是否要移除。
+        </p>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-testid="cancel-delete-btn">取消</button>
+          <button type="button" class="btn-danger" data-testid="confirm-delete-btn">確認刪除</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 覆蓋還原二次確認彈窗 -->
+    <div
+      class="modal-backdrop"
+      hidden
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="restore-confirm-title"
+      data-testid="restore-confirm-dialog"
+    >
+      <div class="modal-sheet modal-sheet-compact">
+        <div class="modal-header">
+          <h2 id="restore-confirm-title" class="modal-title">確定要覆蓋現有資料並還原嗎？</h2>
+        </div>
+        <p class="confirm-message" data-testid="restore-confirm-message">
+          還原備份將會覆蓋這台裝置目前的紀錄與照片。按下確認後，系統會先自動下載一份「_還原前」安全備份檔，再進行覆蓋還原。
+        </p>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" data-testid="restore-cancel-btn">取消</button>
+          <button type="button" class="btn-danger" data-testid="restore-confirm-btn">確認覆蓋還原</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 照片全螢幕放大檢視（Lightbox） -->
+    <div
+      class="modal-backdrop lightbox-backdrop"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-label="照片放大檢視"
+      data-testid="photo-lightbox"
+    >
+      <div class="lightbox-sheet">
+        <div class="lightbox-header">
+          <p class="lightbox-meta" data-testid="lightbox-meta">題目照片</p>
+          <button type="button" class="btn-secondary" data-testid="lightbox-close-btn">關閉</button>
+        </div>
+        <div class="lightbox-body">
+          <img class="lightbox-img" alt="放大檢視的題目照片" data-testid="lightbox-img" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 狀態切換 5 秒復原浮動提示 -->
+    <div
+      class="status-undo-toast"
+      role="status"
+      aria-live="polite"
+      hidden
+      data-testid="status-undo-toast"
+    >
+      <span class="status-undo-text" data-testid="status-undo-text"></span>
+      <button type="button" class="btn-undo" data-testid="status-undo-btn">復原</button>
+    </div>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

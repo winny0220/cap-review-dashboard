@@ -1,0 +1,240 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--ink-primary);
+  background:
+    radial-gradient(circle at 12% 0%, rgba(255, 250, 238, 0.95) 0%, transparent 45%),
+    radial-gradient(circle at 88% 8%, rgba(244, 233, 214, 0.55) 0%, transparent 42%),
+    var(--bg-paper);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.page-shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(56px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+
+/* 雜誌刊頭 */
+.masthead {
+  padding-bottom: 18px;
+  border-bottom: 3px double var(--border-strong);
+  margin-bottom: 24px;
+}
+
+.masthead-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.masthead-kicker {
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.masthead-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.subject-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.masthead-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.masthead-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  color: var(--ink-primary);
+}
+
+.masthead-subtitle {
+  margin: 4px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+/* 雜誌主內容配置：平板直式／手機單欄（備份移至列表下方），平板橫式雙欄 */
+.editorial-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'add'
+    'ask'
+    'feed'
+    'backup';
+  gap: 18px;
+  align-items: start;
+}
+
+.add-panel {
+  grid-area: add;
+}
+
+.ask-panel {
+  grid-area: ask;
+}
+
+.backup-panel {
+  grid-area: backup;
+}
+
+.sidebar-panel {
+  background: var(--bg-paper-warm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+.sidebar-lead {
+  margin: 0 0 14px;
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.sidebar-note {
+  margin: 14px 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+  line-height: 1.6;
+}
+
+.feed-column {
+  grid-area: feed;
+  min-width: 0;
+}
+
+.feed-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.feed-heading {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.entry-count-badge {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-paper-warm);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  padding: 4px 14px;
+  white-space: nowrap;
+}
+
+.entry-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+/* 平板直式（>= 720px）適度加寬留白 */
+@media (min-width: 720px) {
+  .page-shell {
+    padding: 28px 32px 64px;
+  }
+
+  .masthead-title {
+    font-size: 2.35rem;
+  }
+}
+
+/* 平板橫式（>= 960px）雜誌雙欄版面 */
+@media (min-width: 960px) {
+  .editorial-layout {
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas:
+      'add feed'
+      'ask feed'
+      'backup feed'
+      '. feed';
+    column-gap: 32px;
+    row-gap: 16px;
+  }
+}
+
+/* 小手機（<= 420px）精簡外距，維持大字與好按 */
+@media (max-width: 420px) {
+  .page-shell {
+    padding: 16px 14px 48px;
+  }
+
+  .masthead-title {
+    font-size: 1.8rem;
+  }
+
+  .sidebar-panel {
+    padding: 16px;
+  }
+}

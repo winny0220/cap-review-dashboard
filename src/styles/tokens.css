@@ -1,0 +1,66 @@
+:root {
+  /* 雜誌紙張配色 */
+  --bg-paper: #FAF6EE;
+  --bg-paper-warm: #F4EDE0;
+  --bg-card: #FFFDF9;
+  --bg-elevated: #FFFFFF;
+  --bg-overlay: rgba(43, 38, 35, 0.42);
+
+  /* 文字色階 */
+  --ink-primary: #2B2623;
+  --ink-secondary: #5E554E;
+  --ink-muted: #84786E;
+
+  /* 邊框與分隔線 */
+  --border-subtle: #E7DEC9;
+  --border-strong: #D6C9B2;
+  --rule-ink: #3D3530;
+
+  /* 主強調色（深青瓷，與國文磚紅明顯區分）與危險色 */
+  --accent-primary: #245F66;
+  --accent-primary-hover: #1B4A50;
+  --accent-primary-tint: #E6F2F3;
+  --danger: #B33A3A;
+  --danger-hover: #912C2C;
+  --danger-tint: #FBECEC;
+
+  /* 五科莫蘭迪色標 */
+  --subject-chinese: #B85346;
+  --subject-chinese-tint: #F8EBE9;
+  --subject-english: #3D5A80;
+  --subject-english-tint: #E9EFF5;
+  --subject-math: #B87D22;
+  --subject-math-tint: #F9F2E4;
+  --subject-science: #4A7856;
+  --subject-science-tint: #EBF3ED;
+  --subject-social: #7A5C7A;
+  --subject-social-tint: #F3EDF3;
+
+  /* 類型色標 */
+  --type-question-bg: #EEF3EE;
+  --type-question-ink: #365C43;
+  --type-mistake-bg: #FAECE7;
+  --type-mistake-ink: #9E4330;
+
+  /* 字體設定（內建離線繁體中文備援鏈） */
+  --font-serif: 'Songti TC', 'Noto Serif TC', 'Hiragino Mincho ProN', 'PMingLiU', Georgia, serif;
+  --font-sans: 'PingFang TC', 'Hiragino Sans CNS', 'Noto Sans TC', 'Microsoft JhengHei', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* 字級與間距 */
+  --text-xs: 0.875rem;
+  --text-sm: 0.95rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2.125rem;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 2px 10px rgba(61, 53, 48, 0.05), 0 1px 2px rgba(61, 53, 48, 0.04);
+  --shadow-dialog: 0 20px 50px rgba(43, 38, 35, 0.18);
+
+  --touch-min: 48px;
+}
