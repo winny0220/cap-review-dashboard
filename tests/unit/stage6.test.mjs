@@ -351,7 +351,7 @@ test('加入主畫面設定檔 manifest.webmanifest 與三種尺寸 PNG 圖示�
 
   const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifest.display, 'standalone');
-  assert.equal(manifest.name, '國三生複習儀表板');
+  assert.equal(manifest.name, '會考複習儀表板');
   assert.equal(manifest.short_name, '複習儀表板');
   assert.ok(Array.isArray(manifest.icons) && manifest.icons.length >= 3);
 

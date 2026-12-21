@@ -128,7 +128,7 @@ export function parseAndValidateBackup(rawText) {
   }
 
   if (parsed.app !== BACKUP_APP_ID) {
-    return { valid: false, error: '這不是「提問與錯題本」的備份檔，無法還原（現有資料未受影響）。' };
+    return { valid: false, error: '這不是「會考複習儀表板」的備份檔，無法還原（現有資料未受影響）。' };
   }
 
   if (parsed.schemaVersion !== BACKUP_SCHEMA_VERSION) {

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "國三五科提問與錯題本（iPad Safari 本機網頁應用）",
+  "description": "會考複習儀表板（iPad Safari 本機網頁應用）",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "test:unit": "node --test \"tests/unit/*.test.mjs\"",

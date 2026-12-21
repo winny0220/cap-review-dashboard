@@ -1,7 +1,7 @@
 {
-  "name": "國三生複習儀表板",
+  "name": "會考複習儀表板",
   "short_name": "複習儀表板",
-  "description": "國三五科提問與錯題本，所有資料與照片保存於本機裝置。",
+  "description": "國三五科疑問與錯題紀錄，所有資料與照片保存於本機裝置。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

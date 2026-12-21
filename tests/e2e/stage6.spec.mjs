@@ -486,7 +486,7 @@ test.describe('Stage 6：匯出還原備份、7 天提醒、加入主畫面與�
   }) => {
     await page.goto('/');
 
-    await expect(page).toHaveTitle('國三生複習儀表板');
+    await expect(page).toHaveTitle('會考複習儀表板');
     await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute(
       'content',
       'yes',
@@ -512,7 +512,7 @@ test.describe('Stage 6：匯出還原備份、7 天提醒、加入主畫面與�
     expect(manifestResp.status()).toBe(200);
     const manifest = await manifestResp.json();
     expect(manifest.display).toBe('standalone');
-    expect(manifest.name).toBe('國三生複習儀表板');
+    expect(manifest.name).toBe('會考複習儀表板');
     expect(manifest.short_name).toBe('複習儀表板');
 
     for (const expectedPx of [180, 192, 512]) {
